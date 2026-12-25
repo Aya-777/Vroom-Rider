@@ -76,3 +76,16 @@ yarn-error.log
 
 android/app/google-services.json
 ios/**/GoogleService-Info.plist
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Signing keys and service accounts
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+*serviceAccount*.json
+*service-account*.json
