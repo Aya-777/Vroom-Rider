@@ -9,6 +9,8 @@ import {
 
 export const createStyles = (c: ThemeColors) =>
   StyleSheet.create({
+
+    
     screen: {
       flex: 1,
     },

@@ -69,7 +69,6 @@ export function useWalletActions() {
             merchantCountryCode: 'US', 
             testEnv: true,
           },
-          // returnURL: 'vroomrider://stripe-redirect',
         }),
         15000,
       );

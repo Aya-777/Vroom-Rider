@@ -3,6 +3,7 @@ import { Modal, Pressable, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../../core/theme/useTheme';
 import LinearBg from '../../../shared/components/LinearBg';
+import { createStyles } from '../styles/InsufficientBalanceModal.styles';
 
 type Props = {
   isVisible: boolean;
@@ -15,18 +16,25 @@ type Props = {
 export function InsufficientBalanceModal({ isVisible, onClose, onSwitchToCash, onTopUp, context }: Props) {
   const { t } = useTranslation('payments');
   const { colors } = useTheme();
+  const styles = createStyles(colors);
+
   return (
     <Modal visible={isVisible} transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
-      <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
-        <LinearBg colors={[colors.backgroundSoft, colors.background]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0.8 }} style={{ width: '100%', borderRadius: 24, padding: 24, overflow: 'hidden' }}>
-          <Text style={{ color: colors.primary, fontSize: 20, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>{t(`wallet.insufficientBalance.${context}.title`)}</Text>
-          <Text style={{ color: colors.textPrimary, fontSize: 15, lineHeight: 22, textAlign: 'center', marginBottom: 24 }}>{t(`wallet.insufficientBalance.${context}.message`)}</Text>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            <Pressable onPress={onSwitchToCash} style={{ flex: 1, minHeight: 44, borderWidth: 1, borderColor: colors.primary, borderRadius: 12, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 8 }}>
-              <Text style={{ color: colors.primary, fontWeight: '700', textAlign: 'center' }}>{t('wallet.switchToCash')}</Text>
+      <View style={styles.overlay}>
+        <LinearBg
+          colors={[colors.backgroundSoft, colors.background]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0.8 }}
+          style={styles.card}
+        >
+          <Text style={styles.title}>{t(`wallet.insufficientBalance.${context}.title`)}</Text>
+          <Text style={styles.message}>{t(`wallet.insufficientBalance.${context}.message`)}</Text>
+          <View style={styles.actionsRow}>
+            <Pressable onPress={onSwitchToCash} style={styles.switchButton}>
+              <Text style={styles.switchButtonText}>{t('wallet.switchToCash')}</Text>
             </Pressable>
-            <Pressable onPress={onTopUp} style={{ flex: 1, minHeight: 44, backgroundColor: colors.primary, borderRadius: 12, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 8 }}>
-              <Text style={{ color: colors.backgroundSoft, fontWeight: '700', textAlign: 'center' }}>{t('wallet.topUpNow')}</Text>
+            <Pressable onPress={onTopUp} style={styles.topUpButton}>
+              <Text style={styles.topUpButtonText}>{t('wallet.topUpNow')}</Text>
             </Pressable>
           </View>
         </LinearBg>
