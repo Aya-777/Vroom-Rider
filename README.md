@@ -44,6 +44,7 @@ src/
 - **History:** built the ride history
 - **Home:** built the recent rides section
 - **Theming:** implemented light and dark mode switching
+- **Ratings:** built the rating and review feature
 
 ### (Aya Yassien)
 - Her part of the work
